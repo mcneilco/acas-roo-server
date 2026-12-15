@@ -1119,6 +1119,7 @@ public class ExperimentServiceImpl implements ExperimentService {
 
 	}
 
+	@Override
 	public Collection<Experiment> findExperimentsByProtocolCodeName(String codeName, List<String> projects)
 			throws TooManyResultsException, NotFoundException {
 		List<Protocol> protocols = Protocol.findProtocolsByCodeNameEqualsAndIgnoredNot(codeName, true).getResultList();
