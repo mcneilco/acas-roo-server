@@ -1,7 +1,6 @@
 ARG 	CHEMISTRY_PACKAGE=bbchem
 ARG     NODE_VERSION=22.23.4
-# Floating Tomcat 11.0 line: each build picks up the latest 11.0.x patch and the
-# Temurin 21 JRE it ships with. Pass --build-arg TOMCAT_VERSION=11.0.x to pin.
+# Major.minor only so builds pick up the latest patch release
 ARG     TOMCAT_VERSION=11.0
 FROM maven:3.9.9-eclipse-temurin-21 AS builder
 # glibc node (Debian) so it matches the debian-slim runtime below
