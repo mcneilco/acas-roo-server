@@ -2272,7 +2272,9 @@ public class BulkLoadServiceImpl implements BulkLoadService {
 			for (Long id : bulkLoadFileIds){
 				if (id != null && !bulkLoadIdsToNames.containsKey(id)){
 					BulkLoadFile blf = BulkLoadFile.findBulkLoadFile(id);
-					bulkLoadIdsToNames.put(id, blf.getFileName());
+					// Show the name the user sees in the purge UI; older files may have no original name
+					String displayName = blf.getOriginalFileName() != null ? blf.getOriginalFileName() : blf.getFileName();
+					bulkLoadIdsToNames.put(id, displayName);
 				}
 			}
 			// cmpdRegDependencies: collect all other bulkload files that are dependent on this one, meaning their saltforms or lots depend on this file's parents or saltforms
